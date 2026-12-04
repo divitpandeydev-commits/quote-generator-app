@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quote Generator with History</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <h1>Quote Generator</h1>
+    <p class="subtitle">Fetch a random quote from an external API. Every quote is saved in the history below.</p>
+
+    <section class="card">
+      <form action="{{ url_for('new_quote') }}" method="post">
+        <button id="new-quote-btn" type="submit">New quote</button>
+      </form>
+      {% if error == 'api_unreachable' %}
+        <p class="error">Could not reach the quote service. Please check your connection and try again.</p>
+      {% endif %}
+      {% if latest %}
+        <blockquote class="quote">
+          <p class="quote-text">&ldquo;{{ latest['text'] }}&rdquo;</p>
+          <p class="quote-author">&mdash; {{ latest['author'] }}</p>
+          <p class="quote-time muted">Fetched {{ latest['fetched_at'] }}</p>
+        </blockquote>
+      {% else %}
+        <p class="muted">No quotes yet. Click &ldquo;New quote&rdquo; to fetch your first one.</p>
+      {% endif %}
+    </section>
+
+    <section class="card">
+      <h2>History</h2>
+      {% if history %}
+        <ul class="quotes">
+          {% for q in history %}
+            <li class="quote-item">
+              <p class="quote-text">&ldquo;{{ q['text'] }}&rdquo;</p>
+              <p class="quote-meta">&mdash; {{ q['author'] }} &middot; {{ q['fetched_at'] }}</p>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="muted">History is empty.</p>
+      {% endif %}
+    </section>
+  </main>
+</body>
+</html>

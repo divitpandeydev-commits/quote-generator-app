@@ -1,0 +1,62 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #f4f6f8;
+  color: #1f2937;
+}
+
+.container {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 32px 16px;
+}
+
+h1 { margin: 0 0 4px; font-size: 28px; }
+.subtitle { margin: 0 0 24px; color: #6b7280; }
+
+.card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.card h2 { margin: 0 0 12px; font-size: 18px; }
+
+button {
+  cursor: pointer;
+  font: inherit;
+}
+
+#new-quote-btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #fff;
+}
+
+#new-quote-btn:hover { background: #1d4ed8; }
+
+.error { color: #dc2626; margin: 10px 0 0; }
+.muted { color: #6b7280; }
+
+.quote { margin: 20px 0 0; padding: 0; }
+.quote-text { margin: 0 0 8px; font-size: 18px; }
+.quote-author { margin: 0 0 4px; font-weight: 600; }
+.quote-time { margin: 0; font-size: 13px; }
+
+.quotes { list-style: none; margin: 0; padding: 0; }
+
+.quote-item {
+  padding: 12px 0;
+  border-top: 1px solid #e5e7eb;
+}
+
+.quote-item:first-child { border-top: none; }
+
+.quote-item .quote-text { font-size: 15px; }
+.quote-meta { margin: 0; color: #6b7280; font-size: 13px; }
